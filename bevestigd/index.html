@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Je account – De Zuipapp</title>
+<style>
+  body { margin: 0; background: #0F1B2D; color: #FFFFFF; font: 17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 22px 80px; }
+  h1 { color: #F5B21B; font-size: 2rem; margin-bottom: 4px; }
+  h2 { color: #F5B21B; font-size: 1.2rem; margin-top: 34px; }
+  .date { color: #b9c3d3; margin-top: 0; }
+  a { color: #F5B21B; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+<div id="gelukt">
+<h1>Je account is bevestigd</h1>
+<p>Ga terug naar De Zuipapp en log in met je e-mailadres en wachtwoord.</p>
+</div>
+<div id="mislukt" hidden>
+<h1>Deze link werkt niet meer</h1>
+<p>Misschien heb je er al eens op getikt. Probeer eerst in te loggen in de app.</p>
+<p>Lukt dat niet? Maak dan in de app nog een keer een account aan met hetzelfde e-mailadres. Je krijgt dan een nieuwe link.</p>
+</div>
+<p>Hulp nodig? Mail naar <a href="mailto:zuipappinfo@gmail.com">zuipappinfo@gmail.com</a>.</p>
+</main>
+<script>
+  // De link in de mail komt hier uit. Ging er iets mis, dan staat dat in het adres.
+  if (/error/.test(location.search + location.hash)) {
+    document.getElementById('gelukt').hidden = true;
+    document.getElementById('mislukt').hidden = false;
+  }
+  // Haal de eenmalige code uit de adresbalk.
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
